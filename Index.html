@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>kr1ptx | Central Access</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="kr1ptx" />
+
+    <link
+      rel="apple-touch-icon"
+      href="https://res.cloudinary.com/dhy4j9mvg/image/upload/v1774196980/Icon_ocxyqk.jpg"
+    />
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="https://res.cloudinary.com/dhy4j9mvg/image/upload/v1774196980/Icon_ocxyqk.jpg"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bgMain: "#050505",
+              cardBase: "#0A0A0A",
+              accentOrange: "#FF6B00",
+              accentGreen: "#10B981",
+              textMuted: "#888",
+              borderLight: "#222",
+              warnYellow: "#FFD600",
+              errorRed: "#FF3333",
+            },
+            fontFamily: { sans: ["Inter", "sans-serif"] },
+          },
+        },
+      };
+
+      // EMAILJS INIT - DEIN PUBLIC KEY IST DRIN!
+      (function () {
+        emailjs.init({ publicKey: "DTvStjyM_dLsyFjse" });
+      })();
+    </script>
+
+    <style>
+      body {
+        background-color: #050505;
+        color: #e5e5e5;
+        font-family: "Inter", sans-serif;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        overflow-x: hidden;
+        padding-bottom: 140px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dojo-card {
+        background-color: #0a0a0a;
+        border: 1px solid #1f1f1f;
+        border-radius: 24px;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .dojo-card:hover {
+        border-color: #333;
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
+      }
+      .btn-accent {
+        background: #ff6b00;
+        color: black;
+        font-weight: 700;
+        transition: all 0.2s;
+      }
+      .btn-accent:hover {
+        background: #ff8533;
+        box-shadow: 0 0 20px rgba(255, 107, 0, 0.4);
+      }
+      .btn-affiliate-promo {
+        background: rgba(255, 107, 0, 0.05);
+        border: 1px dashed #ff6b00;
+        color: #ff6b00;
+        font-weight: 700;
+        transition: all 0.3s ease;
+      }
+      .btn-affiliate-promo:hover {
+        background: #ff6b00;
+        color: #000;
+        box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+      }
+      .modal-backdrop {
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+      }
+
+      /* SCROLLBARS FÜR MODALS */
+      .modal-scroll {
+        max-height: 80vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #333 transparent;
+      }
+      .modal-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .modal-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .modal-scroll::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 10px;
+      }
+
+      .input-field {
+        width: 100%;
+        background: #111;
+        border: 1px solid #333;
+        padding: 12px;
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 12px;
+        transition: 0.2s;
+      }
+      .input-field:focus {
+        border-color: #ff6b00;
+        outline: none;
+      }
+      .tab-btn {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        cursor: pointer;
+        border-bottom: 2px solid #222;
+        color: #666;
+        transition: 0.2s;
+      }
+      .tab-btn.active {
+        border-bottom-color: #ff6b00;
+        color: white;
+        font-weight: bold;
+      }
+      .dash-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 12px;
+        background: #151515;
+        border: 1px solid #222;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .dash-link:hover {
+        background: #1f1f1f;
+        border-color: #444;
+      }
+      .loader {
+        border: 3px solid #333;
+        border-radius: 50%;
+        border-top: 3px solid #ff6b00;
+        width: 16px;
+        height: 16px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-right: 8px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .sol-loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #222;
+        border-top: 4px solid #10b981;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      .glass-panel {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 107, 0, 0.2);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.8),
+          inset 0 0 20px rgba(255, 107, 0, 0.05);
+      }
+      .glass-nav {
+        background: rgba(15, 15, 15, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8);
+      }
+
+      .legal-text-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .legal-text-scroll::-webkit-scrollbar-track {
+        background: #111;
+      }
+      .legal-text-scroll::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+
+      /* PWA Anleitung Schritte */
+      .install-step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #ccc;
+        text-align: left;
+      }
+      .icon-box {
+        width: 30px;
+        height: 30px;
+        background: #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: #fff;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen flex flex-col items-center justify-center p-4 text-white"
+  >
+    <div
+      id="pwaPopup"
+      class="fixed top-0 left-0 w-full z-[200] px-4 pt-4 hidden"
+    >
+      <div
+        class="glass-nav p-4 rounded-xl flex items-center justify-between border border-accentOrange/30 shadow-[0_0_20px_rgba(255,107,0,0.15)] max-w-md mx-auto bg-[#0a0a0a]"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-lg bg-black border border-accentOrange p-0.5 shrink-0"
+          >
+            <img
+              src="https://res.cloudinary.com/dhy4j9mvg/image/upload/v1774196980/Icon_ocxyqk.jpg"
+              class="w-full h-full rounded object-cover"
+            />
+          </div>
+          <div class="text-left">
+            <h4 class="text-sm font-bold text-white">App Installieren</h4>
+            <p class="text-[10px] text-gray-400 leading-tight">
+              Für die beste Performance.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="window.PWA.showGuide()"
+            class="text-xs font-bold bg-accentOrange text-black px-3 py-1.5 rounded-lg hover:bg-[#ff8533] shadow-lg"
+          >
+            Installieren
+          </button>
+          <button
+            onclick="window.PWA.close()"
+            class="text-gray-500 p-2 hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="pwaGuideModal"
+      class="fixed inset-0 z-[250] hidden flex items-center justify-center modal-backdrop p-4"
+    >
+      <div
+        class="bg-[#111] border border-[#222] rounded-2xl w-full max-w-xs p-6 relative"
+      >
+        <button
+          onclick="document.getElementById('pwaGuideModal').classList.add('hidden')"
+          class="absolute top-3 right-3 text-gray-500 hover:text-white"
+        >
+          ✕
+        </button>
+        <h3 class="text-lg font-bold text-white mb-4 text-center">
+          Installation
+        </h3>
+        <div class="mb-4">
+          <p class="text-xs text-accentOrange font-bold uppercase mb-2">
+            Für iOS (iPhone):
+          </p>
+          <div class="install-step">
+            <div class="icon-box">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <polyline points="16 6 12 2 8 6" />
+                <line x1="12" y1="2" x2="12" y2="15" />
+              </svg>
+            </div>
+            <span>1. Tippe unten auf <b>"Teilen"</b></span>
+          </div>
+          <div class="install-step">
+            <div class="icon-box">+</div>
+            <span>2. Wähle <b>"Zum Home-Bildschirm"</b></span>
+          </div>
+        </div>
+        <div class="border-t border-[#222] pt-4">
+          <p class="text-xs text-accentOrange font-bold uppercase mb-2">
+            Für Android:
+          </p>
+          <div class="install-step">
+            <div class="icon-box">⋮</div>
+            <span>1. Tippe oben auf <b>Optionen</b></span>
+          </div>
+          <div class="install-step">
+            <div class="icon-box">↓</div>
+            <span
+              >2. <b>"App installieren"</b> oder
+              <b>"Zum Startbildschirm"</b></span
+            >
+          </div>
+        </div>
+        <button
+          onclick="document.getElementById('pwaGuideModal').classList.add('hidden')"
+          class="w-full py-3 rounded-xl bg-white text-black font-bold mt-2"
+        >
+          Verstanden
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="authSection"
+      class="fixed inset-0 z-50 bg-[#050505] overflow-y-auto"
+    >
+      <div
+        class="min-h-screen w-full flex flex-col items-center justify-center p-4 pb-32"
+      >
+        <div class="auth-container dojo-card p-8 w-full max-w-sm shrink-0">
+          <div class="text-center mb-6">
+            <img
+              src="https://res.cloudinary.com/dhy4j9mvg/image/upload/v1774196980/Icon_ocxyqk.jpg"
+              alt="kr1ptx Logo"
+              class="w-24 h-24 rounded-full mx-auto mb-6 shadow-[0_0_30px_rgba(255,107,0,0.4)] border-2 border-[#FF6B00]/50 object-cover"
+            />
+            <h1 class="text-2xl font-bold text-white">kr1ptx Access</h1>
+          </div>
+
+          <div class="flex mb-6">
+            <div
+              id="tabLogin"
+              onclick="switchAuth('login')"
+              class="tab-btn active"
+            >
+              Login
+            </div>
+            <div id="tabReg" onclick="switchAuth('reg')" class="tab-btn">
+              Register
+            </div>
+          </div>
+
+          <div id="formLogin">
+            <input
+              type="text"
+              id="lUser"
+              placeholder="Operator ID"
+              class="input-field"
+            />
+            <input
+              type="password"
+              id="lPass"
+              placeholder="Access Key"
+              class="input-field"
+            />
+            <button
+              onclick="Auth.login()"
+              class="w-full py-3 rounded-xl btn-accent mt-2"
+            >
+              LOGIN
+            </button>
+          </div>
+
+          <div id="formReg" class="hidden">
+            <input
+              type="text"
+              id="rUser"
+              placeholder="Wähle ID"
+              class="input-field"
+            />
+            <input
+              type="email"
+              id="rEmail"
+              placeholder="Deine E-Mail Adresse"
+              class="input-field"
+            />
+            <input
+              type="password"
+              id="rPass"
+              placeholder="Wähle Key"
+              class="input-field"
+            />
+            <button
+              id="btnReg"
+              onclick="Auth.startRegistration()"
+              class="w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 mt-2 transition-all"
+            >
+              ACCOUNT ERSTELLEN
+            </button>
+          </div>
+
+          <div id="formVerify" class="hidden">
+            <p class="text-xs text-gray-400 mb-4 text-center">
+              Wir haben einen 6-stelligen Code an deine E-Mail gesendet. Bitte
+              hier eingeben:
+            </p>
+            <input
+              type="number"
+              id="vCode"
+              placeholder="123456"
+              class="input-field text-center tracking-widest text-xl font-bold"
+            />
+            <button
+              onclick="Auth.verifyCodeAndRegister()"
+              class="w-full py-3 rounded-xl btn-accent mt-2"
+            >
+              CODE BESTÄTIGEN
+            </button>
+            <button
+              onclick="switchAuth('reg')"
+              class="w-full py-2 text-xs text-gray-500 hover:text-white mt-2"
+            >
+              Zurück
+            </button>
+          </div>
+
+          <div
+            id="authStatus"
+            class="mt-4 text-center text-xs h-5 text-accentOrange"
+          ></div>
+
+          <div class="mt-4 pt-5 border-t border-[#222] text-center">
+            <button
+              onclick="ToolNav.openUrl('https://kr1ptxpartner.vercel.app')"
+              class="w-full py-3 rounded-xl btn-affiliate-promo text-xs flex justify-center items-center gap-2 group"
+            >
+              AFFILIATE WERDEN (BIS ZU 65%)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="mainContent"
+      class="hidden w-full max-w-7xl flex-col items-center relative z-10"
+    >
+      <nav class="w-full flex justify-between items-center mb-12 pt-4 px-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-2 h-8 bg-accentOrange rounded-full shadow-[0_0_15px_#FF6B00]"
+          ></div>
+          <span class="text-2xl font-bold tracking-tight text-white"
+            >kr1ptx</span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <span
+            id="userBadge"
+            class="text-sm text-gray-400 font-mono border border-gray-800 px-3 py-1 rounded-full"
+            >User: ...</span
+          >
+          <button
+            onclick="Auth.logout()"
+            class="text-xs text-red-500 hover:text-red-400 font-bold"
+          >
+            LOGOUT
+          </button>
+        </div>
+      </nav>
+
+      <header id="pricingHeader" class="text-center max-w-3xl mb-12 px-4">
+        <h1
+          class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white"
+        >
+          Wähle deinen
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-600"
+            >Access.</span
+          >
+        </h1>
+        <p class="text-textMuted text-lg">
+          Monatlich kündbar. Zahle dezentral in SOL.
+        </p>
+      </header>
+
+      <main
+        id="pricingGrid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl px-4"
+      >
+        <div class="dojo-card p-8 h-full border-gray-800">
+          <div class="mb-6 flex justify-between items-start">
+            <h3 class="text-xl font-semibold text-gray-300">Basic</h3>
+            <span
+              class="text-xs font-mono text-gray-600 border border-gray-800 px-2 py-1 rounded"
+              >FREE</span
+            >
+          </div>
+          <div class="mb-8">
+            <span class="text-4xl font-bold text-white">0</span
+            ><span class="text-xl text-gray-600 ml-1">SOL</span>
+          </div>
+          <ul class="space-y-4 mb-8 flex-grow text-sm text-gray-400">
+            <li>✓ Trading Kalender</li>
+            <li>✓ <b>Kr1ptx Oracle</b> (Neu)</li>
+            <li>✓ <b>Kr1ptx Battle</b> (Neu)</li>
+            <li class="opacity-30">✕ Premium Community Chat</li>
+            <li class="opacity-30">✕ Stock Market & AI Tools</li>
+          </ul>
+          <button
+            onclick="Dashboard.open('free')"
+            class="w-full py-4 rounded-xl bg-[#151515] border border-[#333] hover:bg-[#222] font-semibold text-white transition-all mt-auto"
+          >
+            Free Access
+          </button>
+        </div>
+
+        <div
+          class="dojo-card p-8 h-full bg-[#0D0D0D] relative z-10 border-accentOrange/30"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-accentOrange shadow-[0_0_20px_#FF6B00]"
+          ></div>
+          <div class="mb-6 flex justify-between items-start pt-2">
+            <h3 class="text-xl font-semibold text-white">Premium Elite</h3>
+            <span
+              class="text-[10px] font-bold text-black bg-accentOrange px-2 py-1 rounded uppercase tracking-wider"
+              >Full Access</span
+            >
+          </div>
+          <div class="mb-8 flex items-baseline gap-1">
+            <span class="text-5xl font-bold text-white" id="displayPrice"
+              >...</span
+            >
+            <span class="text-xl text-accentOrange"
+              >SOL <span class="text-sm text-gray-400">/ Monat</span></span
+            >
+          </div>
+          <ul class="space-y-4 mb-8 flex-grow text-sm text-gray-300">
+            <li>
+              <span class="text-accentOrange">✓</span>
+              <strong>Alle Module freigeschaltet</strong>
+            </li>
+            <li>
+              <span class="text-accentOrange">✓</span> Stock & AI Real-Time
+              Tools
+            </li>
+            <li>
+              <span class="text-accentOrange">✓</span> Premium Community Chat
+              Access
+            </li>
+          </ul>
+          <button
+            onclick="Payment.start()"
+            class="w-full py-4 rounded-xl btn-accent text-sm tracking-wide uppercase mt-auto"
+          >
+            Jetzt Freischalten
+          </button>
+        </div>
+      </main>
+
+      <div id="premiumDashboardView" class="hidden w-full max-w-4xl px-4">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-white mb-2">Welcome Operator.</h2>
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-accentGreen/10 border border-accentGreen/30 text-accentGreen text-xs"
+          >
+            <span>●</span> Premium Status Active
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          id="premiumLinksGrid"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="legalModal"
+      class="fixed inset-0 hidden flex items-center justify-center modal-backdrop p-4 z-[100]"
+    >
+      <div
+        class="bg-[#0a0a0a] border border-red-900 rounded-2xl w-full max-w-lg p-8 shadow-2xl relative text-center max-h-[85vh] overflow-y-auto"
+      >
+        <h2 class="text-2xl font-bold text-white mb-4 text-red-500">
+          WICHTIGER HAFTUNGSAUSSCHLUSS
+        </h2>
+        <div
+          class="text-left text-xs text-gray-400 mb-6 max-h-[40vh] overflow-y-auto pr-2 legal-text-scroll space-y-4"
+        >
+          <p>
+            <strong>1. Keine Anlageberatung:</strong><br />Sämtliche Inhalte,
+            Tools, Daten, Signale und Informationen auf dieser Plattform dienen
+            ausschließlich zu Bildungs- und Informationszwecken. Sie stellen
+            keine Finanz-, Anlage-, Steuer- oder Rechtsberatung dar.
+          </p>
+          <p>
+            <strong>2. Hohes Risiko & Totalverlust:</strong><br />Der Handel mit
+            Kryptowährungen und digitalen Assets ist hochspekulativ und mit
+            extremen Risiken verbunden. Ein Totalverlust des eingesetzten
+            Kapitals ist jederzeit möglich.
+          </p>
+          <p>
+            <strong>3. Haftungsausschluss:</strong><br />Der Betreiber dieser
+            Plattform ("kr1ptx") übernimmt keinerlei Haftung für finanzielle
+            Verluste, Schäden oder entgangene Gewinne, die direkt oder indirekt
+            aus der Nutzung der bereitgestellten Software entstehen.
+          </p>
+          <p>
+            <strong>4. Technische Risiken:</strong><br />Es wird keine Garantie
+            für die ständige Verfügbarkeit oder Fehlerfreiheit der Webseite oder
+            der Blockchain-Netzwerke (Solana) übernommen. Wir haften nicht für
+            Hacks, Netzwerküberlastungen oder Wallet-Probleme.
+          </p>
+          <p class="text-accentOrange border-t border-[#333] pt-2 mt-2">
+            <strong>5. Preisgestaltung & Gebühren:</strong><br />Der für den
+            Zugang angegebene Preis von 29,99 € (abgerechnet in SOL) wird im
+            checkout <b>inklusive</b> aller anfallenden Netzwerk- und
+            Bearbeitungsgebühren angezeigt. Es gibt keine versteckten Kosten.
+          </p>
+        </div>
+        <div
+          class="flex items-start gap-3 mb-6 text-left border-t border-gray-800 pt-4"
+        >
+          <input
+            type="checkbox"
+            id="acceptTermsCheck"
+            class="w-5 h-5 bg-black accent-accentOrange mt-1"
+          />
+          <label for="acceptTermsCheck" class="text-xs text-white"
+            >Ich habe den Haftungsausschluss gelesen, verstanden und akzeptiere
+            alle Risiken. Ich verzichte auf jegliche
+            Schadensersatzansprüche.</label
+          >
+        </div>
+        <button
+          onclick="Auth.acceptTerms()"
+          class="w-full py-4 rounded-xl btn-accent text-sm font-bold uppercase"
+        >
+          BEDINGUNGEN AKZEPTIEREN
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="freeDashModal"
+      class="fixed inset-0 z-[100] hidden flex items-center justify-center modal-backdrop p-4"
+    >
+      <div
+        class="bg-[#111] border border-[#222] rounded-2xl w-full max-w-sm p-6 relative modal-scroll shadow-2xl"
+      >
+        <button
+          onclick="UI.closeModal('freeDashModal')"
+          class="absolute top-4 right-4 text-gray-500 hover:text-white bg-[#111] p-1 rounded-full z-10"
+        >
+          ✕
+        </button>
+        <h3 class="text-xl font-bold text-white mb-6 text-center mt-2">
+          Free Dashboard
+        </h3>
+        <div id="freeLinksContainer" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div
+      id="instructionModal"
+      class="fixed inset-0 z-[120] hidden flex items-center justify-center modal-backdrop p-4"
+    >
+      <div
+        class="bg-[#111] border border-[#333] rounded-2xl w-full max-w-sm p-6 relative shadow-2xl modal-scroll"
+      >
+        <h3 class="text-xl font-bold text-white mb-4 text-center">
+          Dezentrales Upgrade
+        </h3>
+        <div
+          class="space-y-3 text-sm text-gray-400 mb-6 bg-[#0a0a0a] p-4 rounded-xl border border-[#222]"
+        >
+          <p class="flex items-start gap-2">
+            <span class="text-accentOrange font-bold">1.</span> Im nächsten
+            Schritt öffnet sich der Solana Pay QR-Code.
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="text-accentOrange font-bold">2.</span> Scanne ihn mit
+            deiner Wallet (z.B. Phantom) oder klicke auf den Button, falls du am
+            Handy bist.
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="text-accentOrange font-bold">3.</span> Bestätige die
+            Zahlung. Unser System schaltet dich vollautomatisch in Sekunden
+            frei!
+          </p>
+          <div class="border-t border-[#333] pt-2 mt-2">
+            <p class="text-xs text-accentOrange font-bold tracking-wide">
+              WICHTIG: Der im nächsten Fenster angezeigte SOL-Betrag enthält
+              bereits alle anfallenden Netzwerk- und Bearbeitungsgebühren!
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="Payment.showForm()"
+          class="w-full py-3 rounded-xl btn-accent font-bold uppercase tracking-wide"
+        >
+          Verstanden, weiter
+        </button>
+        <button
+          onclick="UI.closeModal('instructionModal')"
+          class="w-full py-3 text-xs text-gray-500 hover:text-white mt-2"
+        >
+          Abbrechen
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="paymentModal"
+      class="fixed inset-0 z-[150] hidden flex items-center justify-center modal-backdrop p-4"
+    >
+      <div
+        class="glass-panel rounded-2xl w-full max-w-sm p-6 relative text-center max-h-[90vh] overflow-y-auto modal-scroll pb-8"
+      >
+        <button
+          onclick="Payment.cancel()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl z-10 bg-black/60 w-8 h-8 rounded-full flex items-center justify-center border border-[#333]"
+        >
+          ✕
+        </button>
+
+        <h3 class="text-2xl font-bold text-white mb-1 mt-2 tracking-wide">
+          Solana Pay
+        </h3>
+        <p class="text-[11px] text-gray-400 mb-6">
+          Sicher, blitzschnell & 0% Drittanbieter-Gebühren.
+        </p>
+
+        <div
+          class="bg-[#111] rounded-xl p-4 mb-6 border border-[#333] flex justify-between items-center shadow-inner"
+        >
+          <span class="text-xs text-gray-400 uppercase tracking-wider font-bold"
+            >Zu zahlen:</span
+          >
+          <span
+            class="text-xl font-bold text-accentOrange shadow-sm"
+            id="modalPrice"
+            >... SOL</span
+          >
+        </div>
+
+        <div
+          class="bg-white p-4 rounded-2xl mx-auto w-fit shadow-[0_0_30px_rgba(255,107,0,0.15)] border-[3px] border-[#222] mb-5 flex justify-center items-center"
+        >
+          <div id="qrcode" class="flex justify-center items-center"></div>
+        </div>
+
+        <p class="text-[11px] text-gray-500 mb-5 px-2">
+          Scanne den Code mit Phantom / Solflare oder nutze den direkten Link
+          unten.
+        </p>
+
+        <button
+          onclick="Payment.triggerWallet()"
+          class="w-full py-4 rounded-xl bg-gradient-to-r from-[#512DA8] to-[#673AB7] text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-lg border border-[#7E57C2]/50"
+        >
+          Mit Wallet-App zahlen
+        </button>
+
+        <div
+          id="paymentStatus"
+          class="mt-6 bg-[#0a0a0a] p-4 rounded-xl border border-accentGreen/30 shadow-[0_0_15px_rgba(16,185,129,0.05)]"
+        >
+          <div class="sol-loader mb-3"></div>
+          <p class="text-sm text-accentGreen font-bold animate-pulse">
+            Warte auf Zahlung...
+          </p>
+          <p class="text-[10px] text-gray-500 mt-1">
+            Dieses Fenster schließt sich nach Zahlung automatisch.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="appViewerContainer"
+      class="fixed inset-0 z-[90] hidden bg-[#050505]"
+    >
+      <iframe
+        id="appFrame"
+        class="w-full h-full border-none pb-24"
+        src=""
+      ></iframe>
+      <div
+        id="appLoader"
+        class="absolute inset-0 flex items-center justify-center bg-[#050505] z-[91]"
+      >
+        <div class="loader w-8 h-8"></div>
+      </div>
+
+      <div
+        id="pwaNavBar"
+        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-sm glass-nav rounded-2xl flex justify-between items-center px-8 py-4 z-[100]"
+      >
+        <button
+          onclick="ToolNav.goBack()"
+          class="group flex flex-col items-center justify-center active:scale-95 transition-transform"
+        >
+          <div class="text-gray-500 group-hover:text-white transition-colors">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 14 4 9l5-5" />
+              <path
+                d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"
+              />
+            </svg>
+          </div>
+        </button>
+        <button
+          onclick="ToolNav.goHome()"
+          class="relative -top-1 group flex flex-col items-center justify-center active:scale-95 transition-transform"
+        >
+          <div
+            class="w-14 h-14 bg-gradient-to-tr from-[#FF6B00] to-[#FF9000] rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(255,107,0,0.5)] border border-[#FFFFFF]/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="black"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </div>
+        </button>
+        <button
+          onclick="ToolNav.openLast()"
+          class="group flex flex-col items-center justify-center active:scale-95 transition-transform"
+        >
+          <div
+            class="text-gray-500 group-hover:text-accentOrange transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      // WICHTIG: collection, query, where, getDocs hinzugefügt für den E-Mail Check!
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+        updateDoc,
+        collection,
+        query,
+        where,
+        getDocs,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      const MERCHANT_WALLET = "XLCqDJUarJ6rzJjQKvm8W4AsrBNNimX8ZfKRjrCvbc9";
+      const HELIUS_KEY = "1939a96a-a62d-4287-b8ac-f463b430a30b";
+      const RPC_URL = `https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}`;
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBqy85IsGNenaRLBBrbc6ROgHBKfO9yynY",
+        authDomain: "solpaymentsystem.firebaseapp.com",
+        projectId: "solpaymentsystem",
+        storageBucket: "solpaymentsystem.firebasestorage.app",
+        messagingSenderId: "43751937486",
+        appId: "1:43751937486:web:8e6f9b089ec55fa0ff879f",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      let minRequiredSol = 0;
+      let displaySol = "0.00";
+      let currentUser = null;
+      let lastOpenedToolUrl = null;
+
+      let generatedCode = null;
+      let pendingRegData = null;
+
+      const LINKS = {
+        chat: {
+          name: "Community Uplink",
+          url: "https://kr1ptxcommunity.netlify.app",
+          color: "bg-pink-500",
+        },
+        carpediem: {
+          name: "Carpe Diem",
+          url: "https://kr1ptxcarpediem.vercel.app",
+          color: "bg-green-500",
+        },
+        calendar: {
+          name: "Kalender",
+          url: "https://kr1ptxcalender.vercel.app",
+          color: "bg-blue-500",
+        },
+        oracle: {
+          name: "Kr1ptx Oracle",
+          url: "https://kr1ptxoracle.vercel.app",
+          color: "bg-cyan-500",
+        },
+        battle: {
+          name: "Kr1ptx Battle",
+          url: "https://kr1ptxbattle.vercel.app",
+          color: "bg-indigo-500",
+        },
+        tracker: {
+          name: "Crypto Tracker",
+          url: "https://kr1ptxtracker.vercel.app",
+          color: "bg-orange-500",
+        },
+        analysis: {
+          name: "AI Analyse",
+          url: "https://kr1ptx.vercel.app",
+          color: "bg-red-500",
+        },
+        stock: {
+          name: "Stock Market",
+          url: "https://kr1ptxstock.netlify.app",
+          color: "bg-purple-500",
+        },
+      };
+
+      // PWA LOGIC
+      window.PWA = {
+        init() {
+          const isStandalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+          if (!isStandalone) {
+            setTimeout(() => {
+              document.getElementById("pwaPopup").classList.remove("hidden");
+            }, 2000);
+          }
+        },
+        close() {
+          document.getElementById("pwaPopup").classList.add("hidden");
+        },
+        showGuide() {
+          document.getElementById("pwaGuideModal").classList.remove("hidden");
+        },
+      };
+      window.PWA.init();
+
+      async function initPrice() {
+        try {
+          const res = await fetch(
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLEUR"
+          );
+          const data = await res.json();
+          const solEur = parseFloat(data.price);
+          minRequiredSol = Math.ceil((29.99 / solEur) * 100) / 100;
+          displaySol = (minRequiredSol + 0.01).toFixed(2);
+          document.getElementById("displayPrice").innerText = displaySol;
+          document.getElementById("modalPrice").innerText = displaySol + " SOL";
+        } catch (e) {
+          minRequiredSol = 0.22;
+          displaySol = "0.24";
+        }
+      }
+      initPrice();
+
+      window.UI = {
+        openModal: (id) =>
+          document.getElementById(id).classList.replace("hidden", "flex"),
+        closeModal: (id) =>
+          document.getElementById(id).classList.replace("flex", "hidden"),
+        status: (msg) =>
+          (document.getElementById("authStatus").innerText = msg),
+      };
+
+      window.switchAuth = (mode) => {
+        document
+          .getElementById("formLogin")
+          .classList.toggle("hidden", mode !== "login");
+        document
+          .getElementById("formReg")
+          .classList.toggle("hidden", mode !== "reg");
+        document.getElementById("formVerify").classList.add("hidden");
+        document.getElementById("tabLogin").className = `tab-btn ${
+          mode === "login" ? "active" : ""
+        }`;
+        document.getElementById("tabReg").className = `tab-btn ${
+          mode === "reg" ? "active" : ""
+        }`;
+        UI.status("");
+      };
+
+      window.Auth = {
+        async login() {
+          const u = document.getElementById("lUser").value.trim();
+          const p = document.getElementById("lPass").value.trim();
+          if (!u || !p) return UI.status("Daten fehlen.");
+
+          const snap = await getDoc(doc(db, "users", u));
+          if (snap.exists() && snap.data().pass === p) {
+            currentUser = u;
+            if (snap.data().termsAccepted) {
+              Auth.showContent();
+            } else {
+              UI.openModal("legalModal");
+            }
+          } else {
+            UI.status("Falsche ID/Key.");
+          }
+        },
+
+        async startRegistration() {
+          const u = document.getElementById("rUser").value.trim();
+          const e = document.getElementById("rEmail").value.trim();
+          const p = document.getElementById("rPass").value.trim();
+          const btn = document.getElementById("btnReg");
+
+          if (!u || !e || !p) return UI.status("Alle Felder ausfüllen!");
+          if (!e.includes("@")) return UI.status("Ungültige E-Mail.");
+
+          // 1. Check: Ist die User-ID (Benutzername) schon vergeben?
+          const snap = await getDoc(doc(db, "users", u));
+          if (snap.exists()) return UI.status("ID bereits vergeben.");
+
+          // 2. Check: Ist die E-Mail schon vergeben? (NEU!)
+          const usersRef = collection(db, "users");
+          const q = query(usersRef, where("email", "==", e));
+          const querySnapshot = await getDocs(q);
+
+          if (!querySnapshot.empty) {
+            // E-Mail wurde gefunden -> Zum Login wechseln und Warnung ausgeben
+            switchAuth("login");
+            UI.status("Es existiert bereits ein Account mit dieser E-Mail!");
+            return;
+          }
+
+          generatedCode = Math.floor(
+            100000 + Math.random() * 900000
+          ).toString();
+          pendingRegData = { u, e, p };
+
+          btn.innerHTML = '<span class="loader"></span> Sende Code...';
+          btn.disabled = true;
+
+          try {
+            await emailjs.send("service_9nhe7cy", "template_wf0wmfq", {
+              to_email: e,
+              verification_code: generatedCode,
+            });
+
+            document.getElementById("formReg").classList.add("hidden");
+            document.getElementById("formVerify").classList.remove("hidden");
+            UI.status("");
+          } catch (error) {
+            console.error("EmailJS Error:", error);
+            alert("Systemfehler beim E-Mail Versand. Bitte später versuchen.");
+            UI.status("Fehler beim Senden.");
+          } finally {
+            btn.innerHTML = "ACCOUNT ERSTELLEN";
+            btn.disabled = false;
+          }
+        },
+
+        async verifyCodeAndRegister() {
+          const userCode = document.getElementById("vCode").value.trim();
+          if (userCode !== generatedCode) return UI.status("Code ist falsch!");
+
+          const ref = doc(db, "users", pendingRegData.u);
+          await setDoc(ref, {
+            email: pendingRegData.e,
+            pass: pendingRegData.p,
+            paid: false,
+            termsAccepted: false,
+          });
+
+          currentUser = pendingRegData.u;
+          UI.openModal("legalModal");
+        },
+
+        async acceptTerms() {
+          if (!document.getElementById("acceptTermsCheck").checked) {
+            return alert(
+              "Du musst die Bedingungen akzeptieren, um fortzufahren!"
+            );
+          }
+          await updateDoc(doc(db, "users", currentUser), {
+            termsAccepted: true,
+          });
+          UI.closeModal("legalModal");
+          Auth.showContent();
+        },
+
+        showContent() {
+          document.getElementById("authSection").classList.add("hidden");
+          document
+            .getElementById("mainContent")
+            .classList.replace("hidden", "flex");
+          document.getElementById("userBadge").innerText =
+            "User: " + currentUser;
+
+          getDoc(doc(db, "users", currentUser)).then((s) => {
+            if (s.data().paid) Dashboard.showPremium();
+          });
+        },
+
+        logout() {
+          window.location.reload();
+        },
+      };
+
+      window.Dashboard = {
+        open(type) {
+          if (type === "free") {
+            const c = document.getElementById("freeLinksContainer");
+            c.innerHTML = "";
+            [
+              LINKS.carpediem,
+              LINKS.calendar,
+              LINKS.oracle,
+              LINKS.battle,
+            ].forEach((l) => c.appendChild(this.createLink(l)));
+            UI.openModal("freeDashModal");
+          }
+        },
+        showPremium() {
+          document.getElementById("pricingHeader").classList.add("hidden");
+          document.getElementById("pricingGrid").classList.add("hidden");
+          document
+            .getElementById("premiumDashboardView")
+            .classList.remove("hidden");
+          const c = document.getElementById("premiumLinksGrid");
+          c.innerHTML = "";
+          Object.values(LINKS).forEach((l) =>
+            c.appendChild(this.createLink(l))
+          );
+        },
+        createLink(tool) {
+          const div = document.createElement("div");
+          div.className =
+            "dash-link group hover:bg-[#1a1a1a] p-4 rounded-xl border border-[#333] transition-colors cursor-pointer mb-2 flex items-center";
+          div.onclick = () => {
+            UI.closeModal("freeDashModal");
+            ToolNav.openUrl(tool.url);
+          };
+          div.innerHTML = `<div class="w-10 h-10 rounded-full ${tool.color}/20 flex items-center justify-center mr-4"><div class="w-3 h-3 rounded-full ${tool.color}"></div></div><span class="font-medium text-gray-200">${tool.name}</span><span class="ml-auto text-xs text-gray-600 group-hover:text-accentOrange transition">ÖFFNEN &rarr;</span>`;
+          return div;
+        },
+      };
+
+      window.ToolNav = {
+        openUrl(url) {
+          lastOpenedToolUrl = url;
+          document
+            .getElementById("appViewerContainer")
+            .classList.remove("hidden");
+          document.getElementById("appLoader").classList.remove("hidden");
+          document.getElementById("appFrame").src = url;
+          document.getElementById("appFrame").onload = () =>
+            document.getElementById("appLoader").classList.add("hidden");
+        },
+        goBack() {
+          document.getElementById("appViewerContainer").classList.add("hidden");
+          document.getElementById("appFrame").src = "";
+        },
+        goHome() {
+          this.goBack();
+          UI.closeModal("freeDashModal");
+          UI.closeModal("paymentModal");
+        },
+        openLast() {
+          if (lastOpenedToolUrl) this.openUrl(lastOpenedToolUrl);
+        },
+      };
+
+      let paymentInterval = null;
+      let currentReference = null;
+      let currentSolPayUrl = "";
+
+      window.Payment = {
+        start() {
+          UI.openModal("instructionModal");
+        },
+
+        showForm() {
+          UI.closeModal("instructionModal");
+
+          const keypair = solanaWeb3.Keypair.generate();
+          currentReference = keypair.publicKey;
+          currentSolPayUrl = `solana:${MERCHANT_WALLET}?amount=${displaySol}&reference=${currentReference.toBase58()}&label=kr1ptx+Premium&message=Access+Upgrade`;
+
+          UI.openModal("paymentModal");
+          document.getElementById("qrcode").innerHTML = "";
+          new QRCode(document.getElementById("qrcode"), {
+            text: currentSolPayUrl,
+            width: 200,
+            height: 200,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+
+          if (paymentInterval) clearInterval(paymentInterval);
+          paymentInterval = setInterval(this.checkBlockchain, 3000);
+        },
+
+        triggerWallet() {
+          window.location.href = currentSolPayUrl;
+        },
+
+        cancel() {
+          UI.closeModal("paymentModal");
+          if (paymentInterval) clearInterval(paymentInterval);
+        },
+
+        async checkBlockchain() {
+          if (!currentReference) return;
+          try {
+            const conn = new solanaWeb3.Connection(RPC_URL, "confirmed");
+            const signatures = await conn.getSignaturesForAddress(
+              currentReference,
+              { limit: 1 }
+            );
+
+            if (signatures.length > 0) {
+              clearInterval(paymentInterval);
+              await updateDoc(doc(db, "users", currentUser), { paid: true });
+
+              document.getElementById(
+                "paymentStatus"
+              ).innerHTML = `<div class="text-3xl mb-2 mt-2">✅</div><p class="text-sm text-green-500 font-bold">Zahlung bestätigt!</p><p class="text-xs text-gray-400 mt-1">Dein Account wurde freigeschaltet.</p>`;
+
+              setTimeout(() => {
+                Payment.cancel();
+                Dashboard.showPremium();
+              }, 2500);
+            }
+          } catch (e) {
+            console.error("Blockchain Check:", e);
+          }
+        },
+      };
+    </script>
+  </body>
+</html>
